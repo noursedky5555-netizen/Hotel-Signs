@@ -21,10 +21,11 @@ from app.config import COLORS, PAGE_TITLE
 PROJECT_ROOT = Path(__file__).resolve().parent
 DEFAULT_CSV_PATH = PROJECT_ROOT / "data" / "hotel_bookings_updated_2024.csv"
 LOGO_PATH = PROJECT_ROOT / "assets" / "logo.png"
+FAVICON_PATH = PROJECT_ROOT / "assets" / "hotelsigns_favicon.png"
 
 st.set_page_config(
     page_title=PAGE_TITLE,
-    page_icon=str(LOGO_PATH),
+    page_icon=str(FAVICON_PATH),
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -189,7 +190,7 @@ def render_ai_chat(context: dict) -> None:
 
 with st.sidebar:
     if LOGO_PATH.exists():
-        st.image(str(LOGO_PATH), width=180)
+        st.image(str(LOGO_PATH), width=240)
     st.caption("A working view of booking behavior, cancellation exposure, and rate patterns.")
     page = st.radio(
         "Navigation",

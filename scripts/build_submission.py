@@ -30,6 +30,7 @@ DEMO_PATH = ROOT / "docs" / "DEMO.md"
 PRESENTATION_PATH = ROOT / "presentation" / "HotelSigns_Project.pptx"
 NOTEBOOK_PATH = ROOT / "notebook" / "HotelSigns_Analysis.ipynb"
 LOGO_PATH = ROOT / "assets" / "logo.png"
+DARK_LOGO_PATH = ROOT / "assets" / "logo_dark.png"
 
 INK = RGBColor(25, 51, 47)
 TEAL = RGBColor(31, 118, 107)
@@ -698,8 +699,10 @@ def _write_presentation(
     cover = deck.slides.add_slide(deck.slide_layouts[6])
     cover.background.fill.solid()
     cover.background.fill.fore_color.rgb = INK
-    if LOGO_PATH.exists():
-        _add_picture(cover, LOGO_PATH, 0.65, 0.6, 2.4, 0.95)
+    if DARK_LOGO_PATH.exists():
+        _add_picture(cover, DARK_LOGO_PATH, 0.65, 0.6, 3.2, 0.8)
+    elif LOGO_PATH.exists():
+        _add_picture(cover, LOGO_PATH, 0.65, 0.6, 3.2, 0.8)
     _add_text(cover, "Hotel Booking\nCancellation Prediction", 0.75, 2.0, 7.3, 1.7, size=34, color=WHITE, bold=True)
     _add_text(cover, "End-to-end machine learning, evaluation, and explainability", 0.8, 3.85, 7.4, 0.55, size=18, color=RGBColor(197, 221, 212))
     _add_text(cover, "Project team", 0.85, 5.0, 2.2, 0.3, size=14, color=RGBColor(197, 221, 212), bold=True)
@@ -875,7 +878,7 @@ def _write_presentation(
         0.85, 1.55, 7.0, 5.1, size=16,
     )
     if LOGO_PATH.exists():
-        _add_picture(slide, LOGO_PATH, 8.8, 2.0, 2.7, 2.7)
+        _add_picture(slide, LOGO_PATH, 8.55, 2.0, 4.0, 1.0)
     _add_text(slide, "Local launch instructions are included; no hosted deployment is claimed.", 8.2, 5.25, 4.2, 0.65, size=14, color=MUTED)
 
     slide = _add_content_slide(deck, "11. Conclusions, limitations & team")

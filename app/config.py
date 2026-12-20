@@ -14,6 +14,7 @@ COLORS = {
     "soft": "#F4F8F5",
     "coral": "#B54735",
     "teal": "#17665E",
+    "teal_light": "#71C6B9",
     "gold": "#805B12",
     "blue": "#3E7184",
 }

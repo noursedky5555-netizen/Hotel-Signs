@@ -1,142 +1,124 @@
-"""Create HotelSigns logo assets for the dashboard."""
+"""Generate HotelSigns logo assets from the shared application palette."""
+
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
-from pathlib import Path
-import math
 
-output_dir = Path(__file__).resolve().parents[1] / "assets"
+from app.config import COLORS
 
-def create_professional_logo():
-    """Create a professional HotelSigns logo with the project palette."""
-    
-    # Large sidebar logo (200x80)
-    print("Creating sidebar logo (200x80)...")
-    logo_size = (200, 80)
-    img = Image.new('RGBA', logo_size, color=(255, 255, 255, 0))  # Transparent
-    draw = ImageDraw.Draw(img)
-    
-    # Draw background rounded rectangle (dark navy)
-    bg_color = (0, 26, 53)  # Dark navy from your brand
-    margin = 5
+
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "assets"
+WINDOWS_FONTS = Path("C:/Windows/Fonts")
+LINUX_FONTS = Path("/usr/share/fonts/truetype/dejavu")
+
+
+def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    filename = "segoeuib.ttf" if bold else "segoeui.ttf"
+    candidates = (
+        WINDOWS_FONTS / filename,
+        LINUX_FONTS / ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"),
+    )
+    for candidate in candidates:
+        if candidate.exists():
+            return ImageFont.truetype(str(candidate), size=size)
+    return ImageFont.load_default(size=size)
+
+
+def _draw_mark(size: int) -> Image.Image:
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    unit = size / 200
+
+    def rect(left: float, top: float, right: float, bottom: float) -> tuple[int, int, int, int]:
+        return tuple(round(value * unit) for value in (left, top, right, bottom))
+
     draw.rounded_rectangle(
-        [(margin, margin), (logo_size[0]-margin, logo_size[1]-margin)],
-        radius=10,
-        fill=bg_color
+        rect(4, 4, 196, 196),
+        radius=round(42 * unit),
+        fill=COLORS["ink"],
     )
-    
-    # Add the project name to the brand mark.
-    try:
-        font_large = ImageFont.truetype("arial.ttf", 18)
-        font_small = ImageFont.truetype("arial.ttf", 8)
-    except:
-        font_large = ImageFont.load_default()
-        font_small = ImageFont.load_default()
-    
-    # Main text
-    text_main = "HotelSigns"
-    
-    # Get text bounding box to center it
-    bbox = draw.textbbox((0, 0), text_main, font=font_large)
-    text_width = bbox[2] - bbox[0]
-    text_height = bbox[3] - bbox[1]
-    
-    x = (logo_size[0] - text_width) // 2
-    y = (logo_size[1] - text_height) // 2 - 2
-    
-    # Draw text in white
-    draw.text((x, y), text_main, fill=(255, 255, 255), font=font_large)
-    
-    # Save high quality
-    img.save(output_dir / "logo.png", "PNG", quality=95)
-    print("Sidebar logo saved (200x80)")
-    
-    # Create favicon (32x32)
-    print("Creating favicon (32x32)...")
-    favicon_size = (32, 32)
-    favicon = Image.new('RGBA', favicon_size, color=(255, 255, 255, 0))
-    draw_ico = ImageDraw.Draw(favicon)
-    
-    # Draw background rounded rectangle
-    margin_ico = 2
-    draw_ico.rounded_rectangle(
-        [(margin_ico, margin_ico), (favicon_size[0]-margin_ico, favicon_size[1]-margin_ico)],
-        radius=4,
-        fill=bg_color
+    draw.rounded_rectangle(
+        rect(49, 88, 151, 174),
+        radius=round(8 * unit),
+        fill=COLORS["paper"],
     )
-    
-    # Add simple house icon in white
-    # Draw simplified house shape
-    padding = 6
-    x_start = padding
-    y_start = padding
-    width = favicon_size[0] - (padding * 2)
-    height = favicon_size[1] - (padding * 2)
-    
-    # Roof (triangle)
-    roof_points = [
-        (x_start + width//2, y_start),  # top
-        (x_start, y_start + height//3),  # left
-        (x_start + width, y_start + height//3)  # right
-    ]
-    draw_ico.polygon(roof_points, fill=(255, 255, 255))
-    
-    # House body (rectangle)
-    draw_ico.rectangle(
-        [(x_start, y_start + height//3), (x_start + width, y_start + height)],
-        fill=(0, 188, 212)  # Cyan color for contrast
+    draw.polygon(
+        [
+            (round(37 * unit), round(91 * unit)),
+            (round(100 * unit), round(39 * unit)),
+            (round(163 * unit), round(91 * unit)),
+        ],
+        fill=COLORS["teal"],
     )
-    
-    favicon.save(output_dir / "hotelsigns_favicon.png", "PNG", quality=95)
-    print("Favicon saved (32x32)")
-    
-    # Create a larger header logo (400x160) for potential use
-    print("Creating header logo (400x160)...")
-    header_size = (400, 160)
-    header = Image.new('RGBA', header_size, color=(255, 255, 255, 0))
-    draw_header = ImageDraw.Draw(header)
-    
-    # Draw background
-    draw_header.rounded_rectangle(
-        [(5, 5), (header_size[0]-5, header_size[1]-5)],
-        radius=15,
-        fill=bg_color
+
+    for left, top in ((66, 105), (119, 105), (66, 139), (119, 139)):
+        draw.rounded_rectangle(
+            rect(left, top, left + 18, top + 20),
+            radius=round(3 * unit),
+            fill=COLORS["gold"],
+        )
+    draw.rounded_rectangle(
+        rect(88, 139, 112, 174),
+        radius=round(8 * unit),
+        fill=COLORS["ink"],
     )
-    
-    try:
-        font_header = ImageFont.truetype("arial.ttf", 36)
-        font_sub = ImageFont.truetype("arial.ttf", 10)
-    except:
-        font_header = ImageFont.load_default()
-        font_sub = ImageFont.load_default()
-    
-    # Main title
-    title = "HotelSigns"
-    bbox_title = draw_header.textbbox((0, 0), title, font=font_header)
-    title_width = bbox_title[2] - bbox_title[0]
-    title_x = (header_size[0] - title_width) // 2
-    title_y = (header_size[1] - (bbox_title[3] - bbox_title[1])) // 2 - 10
-    
-    draw_header.text((title_x, title_y), title, fill=(255, 255, 255), font=font_header)
-    
-    # Subtitle
-    subtitle = "Booking Intelligence"
-    bbox_sub = draw_header.textbbox((0, 0), subtitle, font=font_sub)
-    sub_width = bbox_sub[2] - bbox_sub[0]
-    sub_x = (header_size[0] - sub_width) // 2
-    sub_y = title_y + (bbox_title[3] - bbox_title[1]) + 5
-    
-    draw_header.text((sub_x, sub_y), subtitle, fill=(0, 188, 212), font=font_sub)
-    
-    header.save(output_dir / "hotelsigns_header.png", "PNG", quality=95)
-    print("Header logo saved (400x160)")
-    
-    print("\nAll logos created successfully.")
-    print("Files created:")
-    print("  - logo.png (200x80) - For sidebar")
-    print("  - hotelsigns_favicon.png (32x32) - For browser tab")
-    print("  - hotelsigns_header.png (400x160) - Optional header use")
-    print("\nThese are professional quality PNG files with transparent backgrounds.")
-    print("   They will display cleanly on both light and dark backgrounds.")
+    draw.ellipse(
+        rect(151, 42, 168, 59),
+        fill=COLORS["coral"],
+    )
+    return image
+
+
+def _draw_wordmark(width: int, height: int, inverse: bool = False) -> Image.Image:
+    scale = width / 1200
+    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+
+    mark_size = round(height * 0.78)
+    mark_x = round(height * 0.12)
+    mark_y = (height - mark_size) // 2
+    image.alpha_composite(_draw_mark(mark_size), (mark_x, mark_y))
+
+    text_x = mark_x + mark_size + round(38 * scale)
+    word_size = round(100 * scale)
+    word_font = _font(word_size, bold=True)
+    tagline_font = _font(round(25 * scale))
+    primary = COLORS["paper"] if inverse else COLORS["ink"]
+    accent = COLORS["teal_light"] if inverse else COLORS["teal"]
+    tagline = COLORS["line"] if inverse else COLORS["muted"]
+    word_y = round(43 * scale)
+
+    hotel_box = draw.textbbox((0, 0), "Hotel", font=word_font)
+    hotel_width = hotel_box[2] - hotel_box[0]
+    draw.text((text_x, word_y), "Hotel", fill=primary, font=word_font)
+    draw.text(
+        (text_x + hotel_width + round(2 * scale), word_y),
+        "Signs",
+        fill=accent,
+        font=word_font,
+    )
+    draw.text(
+        (text_x + round(4 * scale), round(172 * scale)),
+        "BOOKING INTELLIGENCE",
+        fill=tagline,
+        font=tagline_font,
+    )
+    return image
+
+
+def create_professional_logo() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    _draw_wordmark(1200, 300).save(OUTPUT_DIR / "logo.png")
+    _draw_wordmark(1600, 400).save(OUTPUT_DIR / "hotelsigns_header.png")
+    _draw_wordmark(1200, 300, inverse=True).save(OUTPUT_DIR / "logo_dark.png")
+    _draw_mark(512).save(OUTPUT_DIR / "hotelsigns_favicon.png")
+    print("Generated HotelSigns logos in the shared light/dark palette.")
+
+
+def create_inline_logo() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    _draw_mark(512).save(OUTPUT_DIR / "hotelsigns_inline.png")
+
 
 if __name__ == "__main__":
     create_professional_logo()
