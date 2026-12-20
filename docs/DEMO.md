@@ -9,7 +9,7 @@
    then submit to display the calibrated cancellation score.
 5. Review the per-booking baseline-perturbation explanation and global permutation
    importance; explain that both show model sensitivity, not causality.
-6. Open **Model Performance** or `reports/PROJECT_REPORT.md` for the evaluation,
+6. Open **Model Performance** or `docs/PROJECT_REPORT.md` for the evaluation,
    confusion matrix, calibration evidence, and limitations.
 
 The saved fitted pipeline lives at `models/hotelsigns_cancellation_pipeline.joblib`.
