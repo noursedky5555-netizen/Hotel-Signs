@@ -33,14 +33,11 @@ st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap');
 :root {{
+    color-scheme:light;
     --ink:{COLORS['ink']}; --muted:{COLORS['muted']}; --paper:{COLORS['paper']};
     --panel:{COLORS['panel']}; --line:{COLORS['line']}; --coral:{COLORS['coral']};
     --teal:{COLORS['teal']}; --accent:{COLORS['gold']};
-    --input:#FFFFFF; --control:#E3ECE7; --soft:#F4F8F5;
-}}
-html[data-theme='dark'], [data-theme='dark'] {{
-    --ink:{COLORS['ink']}; --muted:{COLORS['muted']}; --paper:{COLORS['paper']}; --panel:{COLORS['panel']};
-    --line:{COLORS['line']}; --input:#FFFFFF; --control:#E3ECE7; --soft:#F4F8F5;
+    --input:{COLORS['input']}; --control:{COLORS['control']}; --soft:{COLORS['soft']};
 }}
 html, body, [data-testid='stAppViewContainer'], [data-testid='stHeader'] {{ background:var(--paper); color:var(--ink); }}
 .block-container {{ max-width:1320px; padding-top:3rem; }}
@@ -50,8 +47,10 @@ body, p, label, [data-testid='stMetricValue'], [data-testid='stMetricLabel'] {{ 
 [data-testid='stMetric'] {{ background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:1rem; }}
 [data-testid='stMetricValue'] {{ color:var(--teal); }}
 [data-testid='stSidebar'] {{ background:var(--control); border-right:1px solid var(--line); }}
-button[kind='primary'], .stButton > button, .stDownloadButton > button {{ border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--ink); }}
-button[kind='primary']:hover, .stButton > button:hover, .stDownloadButton > button:hover {{ border-color:var(--teal); color:var(--ink); }}
+.stButton > button, .stDownloadButton > button {{ border-radius:6px; border:1px solid var(--line); background:var(--panel); color:var(--ink); }}
+button[kind='primary'] {{ border-color:var(--teal); background:var(--teal); color:#FFFFFF; }}
+button[kind='primary']:hover {{ border-color:#12564F; background:#12564F; color:#FFFFFF; }}
+.stButton > button:not([kind='primary']):hover, .stDownloadButton > button:hover {{ border-color:var(--teal); color:var(--ink); }}
 div[data-baseweb='select'] > div, input, textarea, .stTextInput > div > div, .stNumberInput > div > div, .stTextArea > div > div {{ background:var(--input); color:var(--ink); border-color:var(--line); }}
 [data-baseweb='popover'], [data-baseweb='menu'] {{ background:var(--panel); color:var(--ink); }}
 [data-testid='stFileUploaderDropzone'] {{ background:var(--soft); border:1px dashed var(--line); color:var(--ink); }}
@@ -61,6 +60,7 @@ div[data-baseweb='select'] > div, input, textarea, .stTextInput > div > div, .st
 .data-source-card {{ margin-top:.75rem; padding:.8rem .9rem; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:.92rem; line-height:1.5; font-weight:500; }}
 .data-source-card strong {{ color:var(--teal); }}
 hr {{ border-color:var(--line); }}
+:focus-visible {{ outline:3px solid var(--blue); outline-offset:2px; }}
 @media (max-width:768px) {{
     .block-container {{ max-width:100%; padding:1.25rem .85rem 2rem; }}
     h1 {{ font-size:2rem !important; line-height:1.12 !important; }}

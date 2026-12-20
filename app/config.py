@@ -5,14 +5,17 @@ PAGE_ICON = "H"
 
 COLORS = {
     "ink": "#19332F",
-    "muted": "#63746D",
-    "paper": "#EEF3EF",
+    "muted": "#586B64",
+    "paper": "#F3F6F4",
     "panel": "#FFFFFF",
     "line": "#CBD8D1",
-    "coral": "#C95F4A",
-    "teal": "#1F766B",
-    "gold": "#B88A3E",
-    "blue": "#6E9C92",
+    "input": "#FFFFFF",
+    "control": "#E3ECE7",
+    "soft": "#F4F8F5",
+    "coral": "#B54735",
+    "teal": "#17665E",
+    "gold": "#805B12",
+    "blue": "#3E7184",
 }
 
 REQUIRED_COLUMNS = {

@@ -11,8 +11,20 @@ try:
 except ImportError:
     from config import COLORS
 
-# Set matplotlib style for consistent appearance
-plt.style.use('seaborn-v0_8-darkgrid')
+plt.style.use("default")
+plt.rcParams.update(
+    {
+        "figure.facecolor": COLORS["panel"],
+        "axes.facecolor": COLORS["panel"],
+        "axes.edgecolor": COLORS["line"],
+        "axes.labelcolor": COLORS["ink"],
+        "axes.titlecolor": COLORS["ink"],
+        "xtick.color": COLORS["muted"],
+        "ytick.color": COLORS["muted"],
+        "text.color": COLORS["ink"],
+        "grid.color": COLORS["line"],
+    }
+)
 
 
 def _get_figure_bytes(fig):

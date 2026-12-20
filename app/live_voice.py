@@ -8,6 +8,7 @@ from typing import Any
 import streamlit as st
 import streamlit.components.v1 as components
 
+from app.config import COLORS
 from app.gemini_service import SYSTEM_INSTRUCTION, create_live_token
 
 
@@ -43,13 +44,13 @@ def render_live_voice(context: dict[str, Any]) -> None:
 <style>
 :root {{
     color-scheme: light;
-    --ink: #19332F;
-    --muted: #63746D;
-    --panel: #FFFFFF;
-    --line: #CBD8D1;
-    --teal: #1F766B;
-    --coral: #C95F4A;
-    --soft: #F4F8F5;
+    --ink: {COLORS['ink']};
+    --muted: {COLORS['muted']};
+    --panel: {COLORS['panel']};
+    --line: {COLORS['line']};
+    --teal: {COLORS['teal']};
+    --coral: {COLORS['coral']};
+    --soft: {COLORS['soft']};
 }}
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; font-family: DM Sans, sans-serif; color: var(--ink); background: transparent; }}
