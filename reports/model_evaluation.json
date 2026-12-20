@@ -1,0 +1,708 @@
+{
+  "dataset": {
+    "source_file": "hotel_bookings_updated_2024.csv",
+    "rows_before_cleaning": 119390,
+    "rows_after_cleaning": 119209,
+    "features": [
+      "lead_time",
+      "arrival_date_year",
+      "arrival_date_week_number",
+      "arrival_date_day_of_month",
+      "stays_in_weekend_nights",
+      "stays_in_week_nights",
+      "adults",
+      "children",
+      "babies",
+      "is_repeated_guest",
+      "previous_cancellations",
+      "previous_bookings_not_canceled",
+      "adr",
+      "total_of_special_requests",
+      "total_guests",
+      "total_stay_nights",
+      "hotel",
+      "city",
+      "arrival_date_month",
+      "meal",
+      "market_segment",
+      "distribution_channel",
+      "reserved_room_type",
+      "deposit_type",
+      "customer_type"
+    ],
+    "target": "is_canceled",
+    "class_counts": {
+      "0": 75010,
+      "1": 44199
+    },
+    "class_rate": 0.37076898556317056,
+    "train_rows": 95367,
+    "test_rows": 23842
+  },
+  "cleaning": {
+    "rows_before": 119390,
+    "rows_after": 119209,
+    "exact_duplicates_removed": 0,
+    "invalid_target_rows_removed": 0,
+    "negative_adr_rows_removed": 1,
+    "negative_count_values_set_missing": {
+      "lead_time": 0,
+      "stays_in_weekend_nights": 0,
+      "stays_in_week_nights": 0,
+      "adults": 0,
+      "children": 0,
+      "babies": 0,
+      "previous_cancellations": 0,
+      "previous_bookings_not_canceled": 0,
+      "adr": 0,
+      "total_of_special_requests": 0
+    },
+    "missing_children_filled_with_zero": 4,
+    "zero_guest_rows_removed": 180,
+    "target_leakage_columns_excluded": [
+      "reservation_status",
+      "reservation_status_date"
+    ],
+    "identity_or_high_cardinality_columns_excluded": [
+      "agent",
+      "company",
+      "country"
+    ],
+    "post_booking_columns_excluded": [
+      "assigned_room_type",
+      "booking_changes",
+      "required_car_parking_spaces"
+    ],
+    "feature_engineering": {
+      "total_guests": "adults + children + babies",
+      "total_stay_nights": "stays_in_weekend_nights + stays_in_week_nights"
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "stage": "default",
+      "model_complexity": "Linear classifier; maximum 1,000 solver iterations",
+      "cv_f1_mean": 0.6788970617526147,
+      "cv_f1_std": 0.0009713407512918674,
+      "cv_accuracy_mean": 0.8024473874610715,
+      "cv_precision_mean": 0.8543975297254361,
+      "cv_recall_mean": 0.5632793158565288,
+      "cv_roc_auc_mean": 0.8319579375389666,
+      "cv_fit_seconds": 1.9020391305287678,
+      "total_cv_seconds": 6.770031799998833
+    },
+    {
+      "model": "Decision Tree",
+      "stage": "default",
+      "model_complexity": "Single decision tree; default depth",
+      "cv_f1_mean": 0.6871920798512474,
+      "cv_f1_std": 0.0008840660900357432,
+      "cv_accuracy_mean": 0.7661664936508435,
+      "cv_precision_mean": 0.6817248439522502,
+      "cv_recall_mean": 0.692751490549539,
+      "cv_roc_auc_mean": 0.7510884426963903,
+      "cv_fit_seconds": 2.146717151006063,
+      "total_cv_seconds": 7.569818800000576
+    },
+    {
+      "model": "Random Forest",
+      "stage": "default",
+      "model_complexity": "100 decision trees; default depth",
+      "cv_f1_mean": 0.7307744263591803,
+      "cv_f1_std": 0.0023221405843160538,
+      "cv_accuracy_mean": 0.8239118353308795,
+      "cv_precision_mean": 0.8436138753019317,
+      "cv_recall_mean": 0.6445601159364857,
+      "cv_roc_auc_mean": 0.8803313179453269,
+      "cv_fit_seconds": 3.028926452000936,
+      "total_cv_seconds": 11.57544659999985
+    },
+    {
+      "model": "Random Forest (tuned)",
+      "stage": "tuned",
+      "model_complexity": "Random Forest; tuned parameters {'classifier__max_depth': None, 'classifier__min_samples_leaf': 4, 'classifier__n_estimators': 80}",
+      "cv_f1_mean": 0.7254802594089481,
+      "cv_f1_std": 0.0026417334744915037,
+      "cv_accuracy_mean": 0.8228947120072981,
+      "cv_precision_mean": 0.852910236470175,
+      "cv_recall_mean": 0.6311830319736306,
+      "cv_roc_auc_mean": 0.8819959411918683,
+      "cv_fit_seconds": 2.5749269326527915,
+      "total_cv_seconds": 43.55169969999952,
+      "best_parameters": {
+        "classifier__max_depth": null,
+        "classifier__min_samples_leaf": 4,
+        "classifier__n_estimators": 80
+      }
+    }
+  ],
+  "selection": {
+    "selected_baseline": "Random Forest",
+    "selected_candidate": "Random Forest",
+    "tuned_parameters": {
+      "classifier__max_depth": null,
+      "classifier__min_samples_leaf": 4,
+      "classifier__n_estimators": 80
+    },
+    "selection_metric": "3-fold mean F1 on training data",
+    "final_model": "Sigmoid-calibrated default estimator",
+    "tuned_candidate_selected": false
+  },
+  "test_metrics": {
+    "accuracy": 0.8294186729301233,
+    "precision": 0.8248264597795019,
+    "recall": 0.6855203619909502,
+    "f1": 0.7487489961079878,
+    "roc_auc": 0.8867895404293002,
+    "brier_score": 0.1231270108510963,
+    "confusion_matrix": [
+      [
+        13715,
+        1287
+      ],
+      [
+        2780,
+        6060
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.8314640800242498,
+        "recall": 0.91421143847487,
+        "f1-score": 0.8708765914214052,
+        "support": 15002.0
+      },
+      "1": {
+        "precision": 0.8248264597795019,
+        "recall": 0.6855203619909502,
+        "f1-score": 0.7487489961079878,
+        "support": 8840.0
+      },
+      "accuracy": 0.8294186729301233,
+      "macro avg": {
+        "precision": 0.8281452699018759,
+        "recall": 0.79986590023291,
+        "f1-score": 0.8098127937646965,
+        "support": 23842.0
+      },
+      "weighted avg": {
+        "precision": 0.8290030212639289,
+        "recall": 0.8294186729301233,
+        "f1-score": 0.825594822166703,
+        "support": 23842.0
+      }
+    },
+    "calibration_curve": {
+      "mean_predicted_probability": [
+        0.05695334273618447,
+        0.07647958755000339,
+        0.09922347018234001,
+        0.1285175875850132,
+        0.17686146908338132,
+        0.2581971067088802,
+        0.40421957637477474,
+        0.6732661971412748,
+        0.9367430657945135
+      ],
+      "observed_positive_fraction": [
+        0.03258145363408521,
+        0.06446111869031378,
+        0.09604247104247104,
+        0.1591743119266055,
+        0.21071287908625444,
+        0.2686905301314001,
+        0.39189747829681687,
+        0.638693675072344,
+        0.9414529914529914
+      ]
+    },
+    "false_positives": 1287,
+    "false_negatives": 2780
+  },
+  "error_analysis": {
+    "threshold": 0.5,
+    "by_market_segment": [
+      {
+        "group": "Complementary",
+        "bookings": 154,
+        "false_negatives": 14,
+        "false_positives": 0,
+        "cancellation_recall": 0.06666666666666665
+      },
+      {
+        "group": "Direct",
+        "bookings": 2544,
+        "false_negatives": 318,
+        "false_positives": 10,
+        "cancellation_recall": 0.13586956521739135
+      },
+      {
+        "group": "Corporate",
+        "bookings": 1078,
+        "false_negatives": 95,
+        "false_positives": 9,
+        "cancellation_recall": 0.5297029702970297
+      },
+      {
+        "group": "Online TA",
+        "bookings": 11233,
+        "false_negatives": 1734,
+        "false_positives": 1193,
+        "cancellation_recall": 0.5829725829725829
+      },
+      {
+        "group": "Offline TA/TO",
+        "bookings": 4862,
+        "false_negatives": 413,
+        "false_positives": 16,
+        "cancellation_recall": 0.7554766133806986
+      },
+      {
+        "group": "Groups",
+        "bookings": 3926,
+        "false_negatives": 200,
+        "false_positives": 59,
+        "cancellation_recall": 0.9165623696287025
+      }
+    ],
+    "by_city": [
+      {
+        "group": "Delhi",
+        "bookings": 1616,
+        "false_negatives": 203,
+        "false_positives": 83,
+        "cancellation_recall": 0.65
+      },
+      {
+        "group": "Kochi",
+        "bookings": 1627,
+        "false_negatives": 213,
+        "false_positives": 77,
+        "cancellation_recall": 0.6536585365853659
+      },
+      {
+        "group": "Lucknow",
+        "bookings": 1546,
+        "false_negatives": 186,
+        "false_positives": 84,
+        "cancellation_recall": 0.667262969588551
+      },
+      {
+        "group": "Ahmedabad",
+        "bookings": 1610,
+        "false_negatives": 205,
+        "false_positives": 87,
+        "cancellation_recall": 0.6682847896440129
+      },
+      {
+        "group": "Bangalore",
+        "bookings": 1610,
+        "false_negatives": 199,
+        "false_positives": 83,
+        "cancellation_recall": 0.676948051948052
+      },
+      {
+        "group": "Chennai",
+        "bookings": 1604,
+        "false_negatives": 179,
+        "false_positives": 85,
+        "cancellation_recall": 0.6820603907637656
+      },
+      {
+        "group": "Jaipur",
+        "bookings": 1609,
+        "false_negatives": 186,
+        "false_positives": 77,
+        "cancellation_recall": 0.6852791878172588
+      },
+      {
+        "group": "Indore",
+        "bookings": 1534,
+        "false_negatives": 187,
+        "false_positives": 93,
+        "cancellation_recall": 0.6867671691792294
+      },
+      {
+        "group": "Hyderabad",
+        "bookings": 1535,
+        "false_negatives": 180,
+        "false_positives": 96,
+        "cancellation_recall": 0.6885813148788927
+      },
+      {
+        "group": "Mumbai",
+        "bookings": 1574,
+        "false_negatives": 181,
+        "false_positives": 82,
+        "cancellation_recall": 0.6905982905982906
+      },
+      {
+        "group": "Goa",
+        "bookings": 1512,
+        "false_negatives": 169,
+        "false_positives": 72,
+        "cancellation_recall": 0.6938405797101449
+      },
+      {
+        "group": "Pune",
+        "bookings": 1596,
+        "false_negatives": 179,
+        "false_positives": 76,
+        "cancellation_recall": 0.6981450252951096
+      },
+      {
+        "group": "Bhopal",
+        "bookings": 1659,
+        "false_negatives": 182,
+        "false_positives": 102,
+        "cancellation_recall": 0.7064516129032259
+      },
+      {
+        "group": "Chandigarh",
+        "bookings": 1588,
+        "false_negatives": 168,
+        "false_positives": 85,
+        "cancellation_recall": 0.7118353344768439
+      },
+      {
+        "group": "Kolkata",
+        "bookings": 1622,
+        "false_negatives": 163,
+        "false_positives": 105,
+        "cancellation_recall": 0.7237288135593221
+      }
+    ],
+    "by_lead_time_group": [
+      {
+        "group": "0-7",
+        "bookings": 3900,
+        "false_negatives": 282,
+        "false_positives": 6,
+        "cancellation_recall": 0.18497109826589597
+      },
+      {
+        "group": "8-30",
+        "bookings": 3751,
+        "false_negatives": 581,
+        "false_positives": 185,
+        "cancellation_recall": 0.4471931493815414
+      },
+      {
+        "group": "31-90",
+        "bookings": 5934,
+        "false_negatives": 865,
+        "false_positives": 446,
+        "cancellation_recall": 0.6162377994676131
+      },
+      {
+        "group": "91-180",
+        "bookings": 5270,
+        "false_negatives": 681,
+        "false_positives": 384,
+        "cancellation_recall": 0.7102127659574469
+      },
+      {
+        "group": "181-365",
+        "bookings": 4350,
+        "false_negatives": 356,
+        "false_positives": 264,
+        "cancellation_recall": 0.8520980473618612
+      },
+      {
+        "group": "366+",
+        "bookings": 637,
+        "false_negatives": 15,
+        "false_positives": 2,
+        "cancellation_recall": 0.9652777777777778
+      }
+    ],
+    "interpretation": "Group-level cancellation recall can vary with sample composition. Groups are descriptive slices, not causal explanations."
+  },
+  "global_explanation": [
+    {
+      "feature": "deposit_type",
+      "importance_mean": 0.1859302121086096
+    },
+    {
+      "feature": "market_segment",
+      "importance_mean": 0.08988434259607563
+    },
+    {
+      "feature": "total_of_special_requests",
+      "importance_mean": 0.07614213686937761
+    },
+    {
+      "feature": "customer_type",
+      "importance_mean": 0.05521176044298881
+    },
+    {
+      "feature": "lead_time",
+      "importance_mean": 0.054068270743398296
+    },
+    {
+      "feature": "previous_cancellations",
+      "importance_mean": 0.04147958123640505
+    },
+    {
+      "feature": "adr",
+      "importance_mean": 0.038099359371350526
+    },
+    {
+      "feature": "distribution_channel",
+      "importance_mean": 0.026041270886015894
+    },
+    {
+      "feature": "meal",
+      "importance_mean": 0.01931769604056373
+    },
+    {
+      "feature": "reserved_room_type",
+      "importance_mean": 0.010815226938937736
+    },
+    {
+      "feature": "total_stay_nights",
+      "importance_mean": 0.009140967026274574
+    },
+    {
+      "feature": "stays_in_week_nights",
+      "importance_mean": 0.0048314038423862655
+    },
+    {
+      "feature": "children",
+      "importance_mean": 0.0037001059649402666
+    },
+    {
+      "feature": "previous_bookings_not_canceled",
+      "importance_mean": 0.0035158091172316683
+    },
+    {
+      "feature": "arrival_date_day_of_month",
+      "importance_mean": 0.003282720776993986
+    },
+    {
+      "feature": "arrival_date_month",
+      "importance_mean": 0.0022353972411751264
+    },
+    {
+      "feature": "adults",
+      "importance_mean": 0.0018467212140323985
+    },
+    {
+      "feature": "arrival_date_week_number",
+      "importance_mean": 0.0015965092354556232
+    },
+    {
+      "feature": "total_guests",
+      "importance_mean": 0.0014266871878916658
+    },
+    {
+      "feature": "is_repeated_guest",
+      "importance_mean": 0.000415983085081099
+    },
+    {
+      "feature": "stays_in_weekend_nights",
+      "importance_mean": 6.380315821456299e-05
+    },
+    {
+      "feature": "arrival_date_year",
+      "importance_mean": -0.00032576332946587794
+    },
+    {
+      "feature": "babies",
+      "importance_mean": -0.00032576332946587794
+    },
+    {
+      "feature": "hotel",
+      "importance_mean": -0.0014377094904586645
+    },
+    {
+      "feature": "city",
+      "importance_mean": -0.007952156291430312
+    }
+  ],
+  "local_explanation": {
+    "method": "one-feature-at-a-time baseline perturbation",
+    "interpretation": "Probability change versus replacing one feature with its training-set median or most frequent value. These are associations, not causal effects, and do not add up to the prediction.",
+    "predicted_cancellation_score": 0.2656276798887718,
+    "reference_example": {
+      "lead_time": 25.0,
+      "arrival_date_year": 2024,
+      "arrival_date_week_number": 9,
+      "arrival_date_day_of_month": 28,
+      "stays_in_weekend_nights": 0.0,
+      "stays_in_week_nights": 1.0,
+      "adults": 2.0,
+      "children": 0.0,
+      "babies": 0.0,
+      "is_repeated_guest": 0,
+      "previous_cancellations": 0.0,
+      "previous_bookings_not_canceled": 0.0,
+      "adr": 156.0,
+      "total_of_special_requests": 2.0,
+      "total_guests": 2.0,
+      "total_stay_nights": 1.0,
+      "hotel": "City Hotel - Chandigarh",
+      "city": "Chandigarh",
+      "arrival_date_month": "February",
+      "meal": "BB",
+      "market_segment": "Online TA",
+      "distribution_channel": "TA/TO",
+      "reserved_room_type": "D",
+      "deposit_type": "No Deposit",
+      "customer_type": "Transient"
+    },
+    "feature_effects": [
+      {
+        "feature": "total_of_special_requests",
+        "baseline_value": 0.0,
+        "observed_value": 2.0,
+        "probability_change": -0.4474950115696451
+      },
+      {
+        "feature": "arrival_date_day_of_month",
+        "baseline_value": 16.0,
+        "observed_value": 28,
+        "probability_change": 0.10578874653461454
+      },
+      {
+        "feature": "adr",
+        "baseline_value": 94.81,
+        "observed_value": 156.0,
+        "probability_change": 0.07817916229838398
+      },
+      {
+        "feature": "total_stay_nights",
+        "baseline_value": 3.0,
+        "observed_value": 1.0,
+        "probability_change": 0.06819600140724719
+      },
+      {
+        "feature": "city",
+        "baseline_value": "Goa",
+        "observed_value": "Chandigarh",
+        "probability_change": 0.05781713453737067
+      },
+      {
+        "feature": "lead_time",
+        "baseline_value": 69.0,
+        "observed_value": 25.0,
+        "probability_change": -0.039251822919589785
+      },
+      {
+        "feature": "stays_in_weekend_nights",
+        "baseline_value": 1.0,
+        "observed_value": 0.0,
+        "probability_change": -0.039251822919589785
+      },
+      {
+        "feature": "arrival_date_week_number",
+        "baseline_value": 26.0,
+        "observed_value": 9,
+        "probability_change": 0.03586866884180573
+      },
+      {
+        "feature": "hotel",
+        "baseline_value": "City Hotel - Hyderabad",
+        "observed_value": "City Hotel - Chandigarh",
+        "probability_change": 0.03586866884180573
+      },
+      {
+        "feature": "arrival_date_month",
+        "baseline_value": "October",
+        "observed_value": "February",
+        "probability_change": 0.03586866884180573
+      },
+      {
+        "feature": "stays_in_week_nights",
+        "baseline_value": 2.0,
+        "observed_value": 1.0,
+        "probability_change": 0.012343231402490662
+      },
+      {
+        "feature": "reserved_room_type",
+        "baseline_value": "A",
+        "observed_value": "D",
+        "probability_change": 0.012343231402490662
+      },
+      {
+        "feature": "arrival_date_year",
+        "baseline_value": 2024.0,
+        "observed_value": 2024,
+        "probability_change": 0.0
+      },
+      {
+        "feature": "adults",
+        "baseline_value": 2.0,
+        "observed_value": 2.0,
+        "probability_change": 0.0
+      },
+      {
+        "feature": "children",
+        "baseline_value": 0.0,
+        "observed_value": 0.0,
+        "probability_change": 0.0
+      },
+      {
+        "feature": "babies",
+        "baseline_value": 0.0,
+        "observed_value": 0.0,
+        "probability_change": 0.0
+      },
+      {
+        "feature": "is_repeated_guest",
+        "baseline_value": 0.0,
+        "observed_value": 0,
+        "probability_change": 0.0
+      },
+      {
+        "feature": "previous_cancellations",
+        "baseline_value": 0.0,
+        "observed_value": 0.0,
+        "probability_change": 0.0
+      },
+      {
+        "feature": "previous_bookings_not_canceled",
+        "baseline_value": 0.0,
+        "observed_value": 0.0,
+        "probability_change": 0.0
+      },
+      {
+        "feature": "total_guests",
+        "baseline_value": 2.0,
+        "observed_value": 2.0,
+        "probability_change": 0.0
+      },
+      {
+        "feature": "meal",
+        "baseline_value": "BB",
+        "observed_value": "BB",
+        "probability_change": 0.0
+      },
+      {
+        "feature": "market_segment",
+        "baseline_value": "Online TA",
+        "observed_value": "Online TA",
+        "probability_change": 0.0
+      },
+      {
+        "feature": "distribution_channel",
+        "baseline_value": "TA/TO",
+        "observed_value": "TA/TO",
+        "probability_change": 0.0
+      },
+      {
+        "feature": "deposit_type",
+        "baseline_value": "No Deposit",
+        "observed_value": "No Deposit",
+        "probability_change": 0.0
+      },
+      {
+        "feature": "customer_type",
+        "baseline_value": "Transient",
+        "observed_value": "Transient",
+        "probability_change": 0.0
+      }
+    ]
+  }
+}
