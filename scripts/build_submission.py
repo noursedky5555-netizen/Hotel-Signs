@@ -562,7 +562,7 @@ Run locally:
 
 ```powershell
 python -m pip install -r requirements.txt
-streamlit run main.py
+python -m streamlit run main.py
 ```
 
 Train and rebuild submission artifacts:
@@ -872,7 +872,7 @@ def _write_presentation(
     _add_text(
         slide,
         "Application\n• Dashboard and EDA views\n• Validated cancellation input form\n• Calibrated score and local explanation\n• Global permutation importance and test reliability\n• Unknown categories accepted by the fitted encoder\n\n"
-        "Run locally\n1. `python -m pip install -r requirements.txt`\n2. `streamlit run main.py`\n\n"
+        "Run locally\n1. `python -m pip install -r requirements.txt`\n2. `python -m streamlit run main.py`\n\n"
         "Rebuild\n`python -m scripts.train_model`\n`python -m scripts.build_submission`\n\n"
         "The model artifact includes preprocessing, calibration, estimator, schema, and XAI reference data.",
         0.85, 1.55, 7.0, 5.1, size=16,

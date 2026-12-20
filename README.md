@@ -117,7 +117,7 @@ From the project root:
 
 ```powershell
 python -m pip install -r requirements.txt
-streamlit run main.py
+python -m streamlit run main.py
 ```
 
 Open the local address printed by Streamlit, usually **http://localhost:8501**.
