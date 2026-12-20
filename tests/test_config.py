@@ -24,4 +24,5 @@ def test_text_and_status_colors_meet_wcag_aa_on_app_surfaces():
     for foreground in ("ink", "muted", "teal", "coral", "gold", "blue"):
         for background in ("paper", "panel"):
             assert _contrast_ratio(COLORS[foreground], COLORS[background]) >= 4.5
+    assert _contrast_ratio(COLORS["teal"], COLORS["control"]) >= 4.5
     assert _contrast_ratio(COLORS["teal_light"], COLORS["ink"]) >= 4.5

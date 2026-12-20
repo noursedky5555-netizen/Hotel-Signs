@@ -10,6 +10,7 @@ from app.config import COLORS
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "assets"
 WINDOWS_FONTS = Path("C:/Windows/Fonts")
 LINUX_FONTS = Path("/usr/share/fonts/truetype/dejavu")
+SUPERSAMPLE = 3
 
 
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -48,7 +49,7 @@ def _draw_mark(size: int) -> Image.Image:
             (round(100 * unit), round(39 * unit)),
             (round(163 * unit), round(91 * unit)),
         ],
-        fill=COLORS["teal"],
+        fill=COLORS["teal_light"],
     )
 
     for left, top in ((66, 105), (119, 105), (66, 139), (119, 139)):
@@ -62,48 +63,39 @@ def _draw_mark(size: int) -> Image.Image:
         radius=round(8 * unit),
         fill=COLORS["ink"],
     )
-    draw.ellipse(
-        rect(151, 42, 168, 59),
-        fill=COLORS["coral"],
-    )
     return image
 
 
 def _draw_wordmark(width: int, height: int, inverse: bool = False) -> Image.Image:
-    scale = width / 1200
-    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    scale = width / 1200 * SUPERSAMPLE
+    canvas_width = width * SUPERSAMPLE
+    canvas_height = height * SUPERSAMPLE
+    image = Image.new("RGBA", (canvas_width, canvas_height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
 
-    mark_size = round(height * 0.78)
-    mark_x = round(height * 0.12)
-    mark_y = (height - mark_size) // 2
+    mark_size = round(height * 0.86 * SUPERSAMPLE)
+    mark_x = round(height * 0.05 * SUPERSAMPLE)
+    mark_y = (canvas_height - mark_size) // 2
     image.alpha_composite(_draw_mark(mark_size), (mark_x, mark_y))
 
-    text_x = mark_x + mark_size + round(38 * scale)
-    word_size = round(100 * scale)
+    text_x = mark_x + mark_size + round(height * 0.08 * SUPERSAMPLE)
+    word_size = round(145 * scale)
     word_font = _font(word_size, bold=True)
-    tagline_font = _font(round(25 * scale))
     primary = COLORS["paper"] if inverse else COLORS["ink"]
     accent = COLORS["teal_light"] if inverse else COLORS["teal"]
-    tagline = COLORS["line"] if inverse else COLORS["muted"]
-    word_y = round(43 * scale)
+    word_box = draw.textbbox((0, 0), "HotelSigns", font=word_font)
+    word_y = (canvas_height - (word_box[3] - word_box[1])) // 2 - word_box[1]
 
     hotel_box = draw.textbbox((0, 0), "Hotel", font=word_font)
     hotel_width = hotel_box[2] - hotel_box[0]
     draw.text((text_x, word_y), "Hotel", fill=primary, font=word_font)
     draw.text(
-        (text_x + hotel_width + round(2 * scale), word_y),
+        (text_x + hotel_width + round(3 * scale), word_y),
         "Signs",
         fill=accent,
         font=word_font,
     )
-    draw.text(
-        (text_x + round(4 * scale), round(172 * scale)),
-        "BOOKING INTELLIGENCE",
-        fill=tagline,
-        font=tagline_font,
-    )
-    return image
+    return image.resize((width, height), Image.Resampling.LANCZOS)
 
 
 def create_professional_logo() -> None:
@@ -111,13 +103,19 @@ def create_professional_logo() -> None:
     _draw_wordmark(1200, 300).save(OUTPUT_DIR / "logo.png")
     _draw_wordmark(1600, 400).save(OUTPUT_DIR / "hotelsigns_header.png")
     _draw_wordmark(1200, 300, inverse=True).save(OUTPUT_DIR / "logo_dark.png")
-    _draw_mark(512).save(OUTPUT_DIR / "hotelsigns_favicon.png")
+    _draw_mark(512 * SUPERSAMPLE).resize(
+        (512, 512),
+        Image.Resampling.LANCZOS,
+    ).save(OUTPUT_DIR / "hotelsigns_favicon.png")
     print("Generated HotelSigns logos in the shared light/dark palette.")
 
 
 def create_inline_logo() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    _draw_mark(512).save(OUTPUT_DIR / "hotelsigns_inline.png")
+    _draw_mark(512 * SUPERSAMPLE).resize(
+        (512, 512),
+        Image.Resampling.LANCZOS,
+    ).save(OUTPUT_DIR / "hotelsigns_inline.png")
 
 
 if __name__ == "__main__":

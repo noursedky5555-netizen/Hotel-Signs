@@ -190,7 +190,7 @@ def render_ai_chat(context: dict) -> None:
 
 with st.sidebar:
     if LOGO_PATH.exists():
-        st.image(str(LOGO_PATH), width=240)
+        st.image(str(LOGO_PATH), width=300)
     st.caption("A working view of booking behavior, cancellation exposure, and rate patterns.")
     page = st.radio(
         "Navigation",
