@@ -188,12 +188,8 @@ def render_ai_chat(context: dict) -> None:
 
 
 with st.sidebar:
-    logo_col, title_col = st.columns([0.6, 2.4], gap="small", vertical_alignment="center")
-    with logo_col:
-        if LOGO_PATH.exists():
-            st.image(str(LOGO_PATH), width=48)
-    with title_col:
-        st.markdown("<h1 style='font-size:24px; margin:0;'>HotelSigns</h1>", unsafe_allow_html=True)
+    if LOGO_PATH.exists():
+        st.image(str(LOGO_PATH), width=180)
     st.caption("A working view of booking behavior, cancellation exposure, and rate patterns.")
     page = st.radio(
         "Navigation",

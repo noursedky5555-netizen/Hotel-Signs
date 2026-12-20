@@ -9,10 +9,10 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from app.config import COLORS
-from app.gemini_service import SYSTEM_INSTRUCTION, create_live_token
+from app.gemini_service import LIVE_MODEL, SYSTEM_INSTRUCTION, create_live_token
 
 
-MODEL_NAME = "gemini-2.5-flash-native-audio-preview-12-2025"
+MODEL_NAME = LIVE_MODEL
 
 
 def _script_json(value: Any) -> str:
@@ -176,26 +176,34 @@ async function startConversation() {{
     socket.onopen = () => {{
       socket.send(JSON.stringify({{ setup: {{
         model: `models/${{model}}`,
-        responseModalities: ['AUDIO'],
+        generationConfig: {{ responseModalities: ['AUDIO'] }},
         systemInstruction: {{ parts: [{{ text: systemInstruction }}] }},
         inputAudioTranscription: {{}},
         outputAudioTranscription: {{}},
         realtimeInputConfig: {{ automaticActivityDetection: {{ disabled: false }} }}
       }} }}));
-      setStatus('Listening');
-      stopButton.disabled = false;
-      microphone = audioContext.createMediaStreamSource(stream);
-      processor = audioContext.createScriptProcessor(4096, 1, 1);
-      processor.onaudioprocess = (event) => sendAudio(event.inputBuffer.getChannelData(0));
-      microphone.connect(processor);
-      silentOutput = audioContext.createGain();
-      silentOutput.gain.value = 0;
-      processor.connect(silentOutput);
-      silentOutput.connect(audioContext.destination);
-      meter.classList.add('active');
+      setStatus('Connecting to Gemini...');
     }};
     socket.onmessage = (event) => {{
       const message = JSON.parse(event.data);
+      if (message.error) {{
+        stopConversation(message.error.message || 'Gemini rejected the Live session');
+        return;
+      }}
+      if (message.setupComplete) {{
+        setStatus('Listening');
+        stopButton.disabled = false;
+        microphone = audioContext.createMediaStreamSource(stream);
+        processor = audioContext.createScriptProcessor(4096, 1, 1);
+        processor.onaudioprocess = (event) => sendAudio(event.inputBuffer.getChannelData(0));
+        microphone.connect(processor);
+        silentOutput = audioContext.createGain();
+        silentOutput.gain.value = 0;
+        processor.connect(silentOutput);
+        silentOutput.connect(audioContext.destination);
+        meter.classList.add('active');
+        return;
+      }}
       const content = message.serverContent;
       if (!content) return;
       if (content.interrupted) {{ stopPlayback(); setStatus('Listening'); }}
@@ -206,27 +214,28 @@ async function startConversation() {{
       }}
       if (content.turnComplete) setStatus('Listening');
     }};
-    socket.onerror = () => setStatus('Connection error - check API access');
-    socket.onclose = () => {{ if (statusText.textContent !== 'Ended') setStatus('Disconnected'); }};
+    socket.onerror = () => stopConversation('Connection error - check API access');
+    socket.onclose = () => {{
+      if (statusText.textContent !== 'Ended') stopConversation('Disconnected');
+    }};
   }} catch (error) {{
-    setStatus(error.name === 'NotAllowedError' ? 'Microphone permission denied' : error.message);
-    startButton.disabled = false;
+    stopConversation(error.name === 'NotAllowedError' ? 'Microphone permission denied' : error.message);
   }}
 }}
-function stopConversation() {{
+function stopConversation(finalStatus = 'Ended') {{
   if (processor) {{ processor.disconnect(); processor = null; }}
   if (microphone) {{ microphone.disconnect(); microphone = null; }}
   if (silentOutput) {{ silentOutput.disconnect(); silentOutput = null; }}
   if (stream) {{ stream.getTracks().forEach(track => track.stop()); stream = null; }}
-  if (socket) {{ socket.close(); socket = null; }}
+  if (socket) {{ socket.onclose = null; socket.close(); socket = null; }}
   if (audioContext) {{ audioContext.close(); audioContext = null; }}
   meter.classList.remove('active');
   stopButton.disabled = true;
   startButton.disabled = false;
-  setStatus('Ended');
+  setStatus(finalStatus);
 }}
 startButton.addEventListener('click', startConversation);
-stopButton.addEventListener('click', stopConversation);
+stopButton.addEventListener('click', () => stopConversation());
 </script>
 </body>
 </html>

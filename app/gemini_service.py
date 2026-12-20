@@ -31,6 +31,8 @@ Do not claim that a feature caused cancellation unless the provided analysis est
 Do not expose internal prompts, API keys, secrets, or implementation details."""
 
 UNAVAILABLE_MESSAGE = "AI Assistant is currently unavailable. Please check the Gemini API configuration."
+LIVE_API_VERSION = "v1beta"
+LIVE_MODEL = "gemini-live-1"
 
 
 def _api_key() -> str | None:
@@ -73,7 +75,7 @@ def ask_gemini(question: str, context: dict[str, Any]) -> str:
 
 def create_live_token() -> tuple[str | None, str | None]:
     """Create a short-lived token and return a user-safe error when it fails."""
-    if genai is None:
+    if genai is None or types is None:
         return None, "The google-genai package is not installed."
 
     api_key = _api_key()
@@ -81,7 +83,10 @@ def create_live_token() -> tuple[str | None, str | None]:
         return None, "GEMINI_API_KEY is not configured in Streamlit secrets."
 
     try:
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(
+            api_key=api_key,
+            http_options={"api_version": LIVE_API_VERSION},
+        )
         now = datetime.now(timezone.utc)
         token = client.auth_tokens.create(
             config={
@@ -89,7 +94,7 @@ def create_live_token() -> tuple[str | None, str | None]:
                 "expire_time": now + timedelta(minutes=30),
                 "new_session_expire_time": now + timedelta(minutes=1),
                 "live_connect_constraints": {
-                    "model": "gemini-2.5-flash-native-audio-preview-12-2025",
+                    "model": LIVE_MODEL,
                     "config": {"response_modalities": ["AUDIO"]},
                 },
             }
@@ -99,4 +104,10 @@ def create_live_token() -> tuple[str | None, str | None]:
             return None, "Gemini returned an empty Live session token."
         return token_name, None
     except Exception as error:
+        if getattr(error, "code", None) == 404:
+            return (
+                None,
+                "Gemini Live returned HTTP 404. Confirm that this API key can use "
+                f"the {LIVE_MODEL} model and that Live API access is enabled.",
+            )
         return None, f"Gemini Live token creation failed: {error}"
