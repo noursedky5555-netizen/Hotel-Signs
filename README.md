@@ -150,6 +150,7 @@ evaluation details are in [`reports/model_evaluation.json`](reports/model_evalua
 | [`app/`](app/) | Application pages, data handling, and model pipeline |
 | [`data/DATASET.md`](data/DATASET.md) | Dataset source, attribution, license, and provenance notes |
 | [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) | Full workflow, results, errors, calibration, and XAI |
+| [`docs/HotelSigns_Project_Report.pdf`](docs/HotelSigns_Project_Report.pdf) | Shareable PDF report with project evidence figures |
 | [`docs/DEMO.md`](docs/DEMO.md) | Short app walkthrough |
 | [`notebook/HotelSigns_Analysis.ipynb`](notebook/HotelSigns_Analysis.ipynb) | Reproducible EDA notebook |
 | [`presentation/HotelSigns_Project.pptx`](presentation/HotelSigns_Project.pptx) | Project presentation |

@@ -236,6 +236,7 @@ python -m scripts.build_submission
 - Dataset provenance and license: `data/DATASET.md`.
 - Requirements: `requirements.txt`.
 - Written analysis: this report and `notebook/HotelSigns_Analysis.ipynb`.
+- PDF report: `docs/HotelSigns_Project_Report.pdf`, with the key evidence figures.
 - Comparison, error analysis, calibration, and XAI results: `reports/model_evaluation.json`
   and `reports/figures/`.
 - Saved fitted pipeline: `models/hotelsigns_cancellation_pipeline.joblib`.
